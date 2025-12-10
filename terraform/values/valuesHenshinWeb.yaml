@@ -1,0 +1,59 @@
+imagePullPolicy: IfNotPresent
+
+app:
+  id: henshin-web-2
+  name: "Henshin Web"
+
+issuer:
+  email: weidnerflow@gmail.com
+
+demoApplication:
+  name: gcr.io/henshin-web-2/henshin-web-model-transformation:latest # Replace with your custom Theia image
+  pullSecret: ""
+  timeoutStrategy: "FIXEDTIME"
+  timeoutLimit: "30"
+  imagePullPolicy: IfNotPresent
+  monitor: null
+
+hosts:
+  usePaths: true
+  configuration:
+    baseHost: your-domain.com # Will be replaced by Terraform
+    service: servicex
+    landing: trynow
+    instance: instances
+
+landingPage:
+  image: theiacloud/theia-cloud-landing-page:1.1.0-next # Replace with your custom landing page
+  appDefinition: "henshin-web-app"
+  ephemeralStorage: false
+  additionalApps:
+    # Add additional applications if needed
+    # my-app:
+    #   label: "My Custom App"
+
+keycloak:
+  enable: true
+  realm: "TheiaCloud"
+  clientId: "theia-cloud"
+  clientSecret: "publicbutoauth2proxywantsasecret"
+  cookieSecret: "OQINaROshtE9TcZkNAm5Zs2Pv3xaWytBmc5W7sPX7ws="
+
+service:
+  protocol: https
+
+operator:
+  eagerStart: false
+  bandwidthLimiter: "WONDERSHAPER"
+  sessionsPerUser: "3"
+  storageClassName: ""
+
+ingress:
+  clusterIssuer: letsencrypt-prod
+  theiaCloudCommonName: false
+  addTLSSecretName: false
+  instances:
+    name: "henshin-web-app-ws-ingress"
+
+monitor:
+  enable: false

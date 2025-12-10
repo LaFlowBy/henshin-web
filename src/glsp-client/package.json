@@ -1,0 +1,66 @@
+{
+  "name": "parent",
+  "version": "2.3.0",
+  "private": true,
+  "homepage": "https://www.eclipse.org/glsp/",
+  "bugs": "https://github.com/eclipse-glsp/glsp/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eclipse-glsp/glsp-examples.git"
+  },
+  "license": "(EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0 OR MIT)",
+  "author": {
+    "name": "Eclipse GLSP"
+  },
+  "contributors": [
+    {
+      "name": "Eclipse GLSP Project",
+      "email": "glsp-dev@eclipse.org",
+      "url": "https://projects.eclipse.org/projects/ecd.glsp"
+    }
+  ],
+  "workspaces": [
+    "henshin-glsp",
+    "xmi-theia",
+    "rules-theia",
+    "ecore-theia",
+    "henshin-browser-app"
+  ],
+  "scripts": {
+    "all": "yarn clean && yarn install && yarn lint",
+    "browser": " yarn --cwd henshin-browser-app",
+    "build": "yarn compile && yarn browser bundle",
+    "check:theia-version": "theia check:theia-version",
+    "clean": "lerna run clean",
+    "compile": "tsc -b",
+    "lint": "eslint --ext .ts,.tsx .",
+    "lint:ci": "yarn lint --output-file eslint_report.json --format json",
+    "prepare": "yarn build && yarn check:theia-version",
+    "rebuild:browser": "theia rebuild:browser",
+    "start": "yarn browser start",
+    "start:external": "yarn browser start:external",
+    "watch": "concurrently --kill-others -n tsc,browser -c red,yellow,green \"tsc -b -w --preserveWatchOutput\" \"yarn -s browser watch\"",
+    "playwright:install": "npx playwright install",
+    "playwright:test": "npx playwright test",
+    "playwright:test:ui": "npx playwright test --ui",
+    "playwright:test:headed": "npx playwright test --headed",
+    "test:e2e": "npx playwright test",
+    "test:e2e:ui": "npx playwright test --ui"
+  },
+  "devDependencies": {
+    "@eclipse-glsp/config": "2.3.0",
+    "@playwright/test": "^1.47.0",
+    "@theia/playwright": "1.56.0",
+    "@types/node": "^20.0.0",
+    "concurrently": "^8.2.2",
+    "lerna": "8.1.7",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=16.11.0",
+    "yarn": ">=1.7.0 <2.x.x"
+  },
+  "dependencies": {
+    "string-width": "4.2.3"
+  }
+}

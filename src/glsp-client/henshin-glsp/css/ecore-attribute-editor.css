@@ -1,0 +1,123 @@
+.ecore-attribute-editor {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    min-width: 500px;
+    max-width: 600px;
+    font-family: Arial, sans-serif;
+}
+
+.ecore-attribute-editor-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ecore-attribute-editor-wrapper h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.attribute-editor-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    background: #f9f9f9;
+    border-radius: 3px;
+    border: 1px solid #e0e0e0;
+}
+
+.attribute-editor-row label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #555;
+    min-width: fit-content;
+    white-space: nowrap;
+}
+
+.attribute-editor-row input[type='text'],
+.attribute-editor-row select {
+    padding: 3px 6px;
+    font-size: 12px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    background: white;
+}
+
+.attribute-editor-row input[type='text']:focus,
+.attribute-editor-row select:focus {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: 0 0 3px rgba(0, 122, 204, 0.3);
+}
+
+.attribute-editor-row input[type='checkbox'] {
+    margin: 0;
+    transform: scale(0.9);
+}
+
+.add-attribute-button {
+    width: 35px;
+    height: 35px;
+    border: 2px dashed #007acc;
+    background: #f0f8ff;
+    color: #007acc;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    align-self: flex-start;
+    transition: all 0.2s ease;
+}
+
+.add-attribute-button:hover {
+    background: #e6f3ff;
+    border-color: #005a9e;
+    color: #005a9e;
+}
+
+.delete-attribute-button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #dc3545;
+    background: #fff5f5;
+    color: #dc3545;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.delete-attribute-button:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* Make the editor more responsive */
+@media (max-width: 768px) {
+    .ecore-attribute-editor {
+        min-width: 300px;
+        max-width: 90vw;
+    }
+
+    .attribute-editor-row {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .attribute-editor-row input[type='text'] {
+        min-width: 80px;
+    }
+}

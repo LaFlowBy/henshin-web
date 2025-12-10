@@ -1,0 +1,120 @@
+/* Rule Parameter Mapping Editor Styles */
+.rule-parameter-mapping-editor {
+    position: absolute;
+    z-index: 1000;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    padding: 15px;
+    min-width: 400px;
+    max-width: 600px;
+    font-family: var(--theia-ui-font-family);
+    font-size: var(--theia-ui-font-size1);
+}
+
+.rule-parameter-mapping-editor-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mapping-editor-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+    padding: 5px;
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 3px;
+}
+
+.mapping-editor-row label {
+    display: inline-block;
+    font-weight: 500;
+    color: var(--theia-foreground);
+    font-size: 12px;
+}
+
+.mapping-editor-row .input {
+    padding: 2px 4px;
+    border: 1px solid var(--theia-input-border);
+    border-radius: 2px;
+    background: var(--theia-input-background);
+    color: var(--theia-input-foreground);
+    font-size: 12px;
+}
+
+.mapping-editor-row .input:focus {
+    border-color: var(--theia-focusBorder);
+    outline: none;
+    box-shadow: 0 0 0 1px var(--theia-focusBorder);
+}
+
+.add-button {
+    align-self: flex-start;
+    margin-top: 5px;
+    padding: 4px 8px;
+    border: 1px solid var(--theia-button-border);
+    border-radius: 2px;
+    background: var(--theia-button-background);
+    color: var(--theia-button-foreground);
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background: var(--theia-button-hoverBackground);
+}
+
+.delete-button {
+    margin-left: auto;
+    padding: 2px 4px;
+    border: 1px solid #dc3545;
+    border-radius: 2px;
+    background: #dc3545;
+    color: white;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #c82333;
+}
+
+.icon-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 4px;
+    color: var(--theia-foreground);
+}
+
+.icon-button:hover {
+    background: var(--theia-toolbar-hoverBackground);
+}
+
+.icon-button.sm {
+    font-size: 12px;
+}
+
+/* CodeIcon classes for buttons */
+.codicon {
+    font-family: 'codicon';
+}
+
+.codicon-add:before {
+    content: '\\ea60';
+}
+
+.codicon-trash:before {
+    content: '\\ea81';
+}
+
+/* Override for rule attribute composition view to show pointer cursor */
+.rule-composition[style*='cursor: pointer'] {
+    cursor: pointer !important;
+}
+
+.rule-composition[style*='cursor: pointer']:hover {
+    opacity: 0.8;
+}

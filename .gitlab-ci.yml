@@ -1,0 +1,47 @@
+stages:
+  - build-server
+  # - build-client
+  # - dockerize
+
+# Global variables
+variables:
+  DOCKER_IMAGE: "glsp-project-image"
+  MAVEN_CLI_OPTS: "-s .m2/ci-settings.xml --batch-mode"
+
+# Cache dependencies
+cache:
+  paths:
+    - node_modules/
+    - .m2/repository/
+
+# Build the server (using Maven)
+build_server:
+  stage: build-server
+  image: maven:3.8.4-openjdk-17
+  only:
+    refs:
+      - main
+  script:
+    - cd src/glsp-server && mvn $MAVEN_CLI_OPTS clean verify
+# Build the client (using Yarn)
+# build_client:
+#   stage: build-client
+#   image: gitlab.uni-marburg.de:5050/weidnerf/henshin-web-model-transformation
+#   before_script:
+#     - apt-get update
+#     - apt-get install -y libsecret-1-dev
+#   script:
+#     - cd src && yarn build:client
+
+# # Build Docker container
+# docker_build:
+#   stage: dockerize
+#   image: docker:latest
+#   services:
+#     - docker:dind
+#   script:
+#     - docker build -t $DOCKER_IMAGE .
+#     - docker tag $DOCKER_IMAGE gitlab.uni-marburg.de:5050/weidnerf/henshin-web-model-transformation:$CI_COMMIT_REF_NAME
+#     - docker push gitlab.uni-marburg.de:5050/weidnerf/henshin-web-model-transformation:$CI_COMMIT_REF_NAME
+#   only:
+#     - main

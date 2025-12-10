@@ -1,0 +1,178 @@
+.rule-node {
+    fill: var(--rule-color-primary);
+
+    path {
+        stroke-width: 1px !important;
+    }
+}
+
+.rule-label {
+    font-weight: bold !important;
+}
+
+.rule-attribute-label {
+    border: #bbb !important;
+}
+
+.rule-edge-label {
+    fill: var(--theia-editor-foreground) !important;
+    font-size: 9px;
+}
+
+.rule-edge {
+    stroke: var(--basic-stroke) !important;
+}
+
+.rule-composition {
+    font-size: 10px !important;
+    stroke-width: 1px !important;
+}
+
+.rule-actiontype-label {
+    font-size: 9px !important;
+}
+
+.rule-edge.rule-create {
+    stroke: var(--rule-create) !important;
+
+    .filled-arrow,
+    .diamond {
+        fill: var(--rule-create) !important;
+    }
+}
+
+.rule-node.rule-create {
+    fill: var(--rule-create) !important;
+
+    path {
+        stroke: var(--rule-create-dark);
+    }
+}
+
+.rule-composition.rule-create {
+    line {
+        stroke: var(--rule-create-dark) !important;
+        stroke-width: 1px !important;
+    }
+}
+
+.rule-actiontype-label.rule-create {
+    fill: var(--rule-create-dark) !important;
+    stroke: var(--rule-create-dark) !important;
+}
+
+.rule-edge.rule-delete {
+    stroke: var(--rule-delete) !important;
+
+    .filled-arrow,
+    .diamond {
+        fill: var(--rule-delete) !important;
+    }
+}
+
+.rule-node.rule-delete {
+    fill: var(--rule-delete) !important;
+
+    path {
+        stroke: var(--rule-delete-dark);
+    }
+}
+
+.rule-composition.rule-delete {
+    line {
+        stroke: var(--rule-delete-dark) !important;
+        stroke-width: 1px !important;
+    }
+}
+
+.rule-actiontype-label.rule-delete {
+    fill: var(--rule-delete-dark) !important;
+    stroke: var(--rule-delete-dark) !important;
+}
+
+.rule-edge.rule-preserve {
+    stroke: var(--rule-preserve) !important;
+
+    .filled-arrow,
+    .diamond {
+        fill: var(--rule-preserve) !important;
+    }
+}
+
+.rule-node.rule-preserve {
+    fill: var(--rule-preserve) !important;
+
+    path {
+        stroke: var(--rule-preserve-dark);
+    }
+}
+
+.rule-composition.rule-preserve {
+    line {
+        stroke: var(--rule-preserve-dark) !important;
+        stroke-width: 1px !important;
+    }
+}
+
+.rule-actiontype-label.rule-preserve {
+    fill: var(--rule-preserve-dark) !important;
+    stroke: var(--rule-preserve-dark) !important;
+}
+
+.rule-edge.rule-forbid {
+    stroke: var(--rule-forbid) !important;
+
+    .filled-arrow,
+    .diamond {
+        fill: var(--rule-forbid) !important;
+    }
+}
+
+.rule-node.rule-forbid {
+    fill: var(--rule-forbid) !important;
+
+    path {
+        stroke: var(--rule-forbid-dark);
+    }
+}
+
+.rule-composition.rule-forbid {
+    line {
+        stroke: var(--rule-forbid-dark) !important;
+        stroke-width: 1px !important;
+    }
+}
+
+.rule-actiontype-label.rule-forbid {
+    fill: var(--rule-forbid-dark) !important;
+    stroke: var(--rule-forbid-dark) !important;
+}
+
+.rule-edge.rule-require {
+    stroke: var(--rule-require) !important;
+
+    .filled-arrow,
+    .diamond {
+        fill: var(--rule-require) !important;
+    }
+}
+
+.rule-node.rule-require {
+    fill: var(--rule-require) !important;
+
+    path {
+        stroke: var(--rule-require-dark);
+    }
+}
+
+.rule-composition.rule-require {
+    line {
+        stroke: var(--rule-require-dark) !important;
+        stroke-width: 1px !important;
+    }
+}
+
+.rule-actiontype-label.rule-require {
+    fill: var(--rule-require-dark) !important;
+    stroke: var(--rule-require-dark) !important;
+}

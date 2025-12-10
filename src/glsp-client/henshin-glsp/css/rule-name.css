@@ -1,0 +1,127 @@
+.rule-name-ui-extension {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    background: rgba(209, 209, 209, 0.35);
+    box-shadow: var(--default-box-shadow);
+    border-style: solid;
+    border-width: 0px;
+    border-color: #bbb;
+    border-radius: 5px;
+    padding: 0.25rem;
+}
+
+.rule-name-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rule-name-text {
+    flex: 1;
+}
+
+.rule-editor-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.rule-editor-form h2 {
+    margin: 0 0 20px 0;
+    color: #333;
+    font-size: 18px;
+    cursor: grab;
+    user-select: none;
+}
+
+.rule-editor-form h3 {
+    margin: 20px 0 10px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.rule-editor .form-group {
+    margin-bottom: 0.25rem;
+}
+
+.rule-editor .form-group.inline {
+    display: inline-block;
+    width: 30%;
+    margin-right: 3%;
+    vertical-align: top;
+}
+
+.rule-editor .form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+}
+
+.rule-editor .rule-name-input {
+    width: 100%;
+}
+
+.parameters-container {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}
+
+.parameter-group {
+    border: 1px solid #eee;
+    border-radius: 4px;
+    position: relative;
+    background: #fafafa;
+    padding: 0.5rem;
+}
+
+.parameter-group:last-child {
+    margin-bottom: 0;
+}
+
+.remove-parameter {
+    position: absolute;
+    top: 0.1rem;
+    right: 0.1rem;
+}
+
+.parameter-editor {
+    position: fixed;
+    height: auto;
+    bottom: 2rem;
+    right: 4rem;
+    box-shadow: var(--default-box-shadow);
+    border-style: solid;
+    border-width: 0px;
+    border-color: #bbb;
+    border-radius: 5px;
+
+    .rule-name {
+        margin: 0.5rem 0rem;
+    }
+
+    .form-group {
+        position: relative;
+        margin-top: 0.5rem;
+    }
+
+    .form-label {
+        position: absolute;
+        left: 0.4rem;
+        top: 0.4rem;
+        color: #999;
+        font-size: 13px;
+        pointer-events: none;
+        transition: 0.2s ease all;
+        padding: 0 4px;
+    }
+
+    .form-control:focus {
+        border-color: #80bdff;
+        outline: 0;
+        box-shadow: var(--default-box-shadow);
+    }
+}

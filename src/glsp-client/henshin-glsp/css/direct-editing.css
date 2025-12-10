@@ -1,0 +1,179 @@
+.attribute-editor-row {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 8px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.attribute-editor-row:last-child {
+    margin-bottom: 0;
+}
+
+.attribute-editor-row label {
+    font-weight: 500;
+    margin-bottom: 3px;
+    font-size: 12px;
+}
+
+.attribute-input {
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+}
+
+.attribute-input:focus {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: var(--default-box-shadow);
+}
+
+.attribute-input:hover {
+    border-color: #bbb;
+}
+
+.action-type-editor,
+.xmi-attribute-editor {
+    position: absolute;
+    z-index: 1000;
+    border: 1px solid var(--theia-dropdown-border);
+    border-radius: 3px;
+    box-shadow: var(--default-box-shadow);
+    min-width: 120px;
+    min-height: 20px;
+}
+
+.action-type-select {
+    flex: 1;
+    min-width: 100px;
+    border: 1px solid var(--theia-dropdown-border);
+    background: var(--theia-dropdown-background);
+    color: var(--theia-dropdown-foreground);
+    font-family: var(--theia-ui-font-family);
+    font-size: var(--theia-ui-font-size1);
+    padding: 6px 12px;
+    outline: none;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.action-type-select:focus {
+    background: var(--theia-dropdown-background);
+    border: 1px solid var(--theia-focusBorder);
+}
+
+.action-type-select option {
+    background: var(--theia-dropdown-listBackground, var(--theia-dropdown-background));
+    color: var(--theia-dropdown-foreground);
+    padding: 4px 8px;
+}
+
+.action-type-select option:hover {
+    background: var(--theia-list-hoverBackground);
+}
+
+.action-type-select option:selected {
+    background: var(--theia-list-activeSelectionBackground);
+    color: var(--theia-list-activeSelectionForeground);
+}
+
+.action-fragment-input {
+    width: 50px;
+    border: 1px solid var(--theia-input-border);
+    background: var(--theia-input-background);
+    color: var(--theia-input-foreground);
+    font-family: var(--theia-ui-font-family);
+    font-size: var(--theia-ui-font-size1);
+    padding: 6px 8px;
+    outline: none;
+    border-radius: 3px;
+    text-align: center;
+}
+
+.action-fragment-input:focus {
+    border: 1px solid var(--theia-focusBorder);
+}
+
+/* Ecore Reference Editor Styles */
+.ecore-reference-layout-container {
+    min-width: 200px;
+}
+
+.ecore-reference-main-container {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 8px;
+}
+
+.ecore-reference-left-side,
+.ecore-reference-right-side {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ecore-reference-section-header {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--theia-foreground);
+    margin-bottom: 2px;
+    text-align: center;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--theia-panel-border);
+}
+
+.ecore-reference-name-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ecore-reference-name-row label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--theia-foreground);
+}
+
+.ecore-reference-input {
+    width: 90%;
+}
+
+.ecore-reference-multiplicity-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.ecore-reference-multiplicity-input {
+    width: 50%;
+}
+
+.ecore-reference-multiplicity-separator {
+    font-weight: 500;
+    color: var(--theia-foreground);
+}
+
+.ecore-reference-containment-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ecore-reference-containment-row label {
+    font-size: 11px;
+    color: var(--theia-foreground);
+}
+
+.ecore-reference-button-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.reference-submit-button {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+}

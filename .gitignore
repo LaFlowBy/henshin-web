@@ -1,0 +1,16 @@
+hensin-package/.m2/settings.xml
+.vscode/settings.json
+hensin-package/target/henshin-sdk-1.8.0.jar
+hensin-package/target/maven-archiver/pom.properties
+
+**/target/*
+**/node_modules/*
+**/lib/*
+**/src-gen/*
+**/.idea/workspace.xml
+src/glsp-client/playwright-report/*
+src/glsp-client/test-results/*
+src/glsp-server/.m2/settings.xml
+**/tsconfig.tsbuildinfo
+src/glsp-server/.idea/*
+

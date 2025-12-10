@@ -1,0 +1,142 @@
+.ecore-enum-editor {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    min-width: 600px;
+    max-width: 700px;
+    font-family: Arial, sans-serif;
+}
+
+.ecore-enum-editor-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ecore-enum-editor-wrapper h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.enum-literal-editor-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    background: #f9f9f9;
+    border-radius: 3px;
+    border: 1px solid #e0e0e0;
+}
+
+.enum-literal-editor-row label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #555;
+    min-width: fit-content;
+    white-space: nowrap;
+}
+
+.enum-literal-editor-row input[type='text'],
+.enum-literal-editor-row input[type='number'] {
+    padding: 3px 6px;
+    font-size: 12px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    background: white;
+}
+
+.enum-literal-editor-row input[type='text']:focus,
+.enum-literal-editor-row input[type='number']:focus {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: 0 0 3px rgba(0, 122, 204, 0.3);
+}
+
+.add-literal-button {
+    width: 35px;
+    height: 35px;
+    border: 2px dashed #007acc;
+    background: #f0f8ff;
+    color: #007acc;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    align-self: flex-start;
+    transition: all 0.2s ease;
+}
+
+.add-literal-button:hover {
+    background: #e6f3ff;
+    border-color: #005a9e;
+    color: #005a9e;
+}
+
+.delete-literal-button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #dc3545;
+    background: #fff5f5;
+    color: #dc3545;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.delete-literal-button:hover {
+    background: #ffe6e6;
+    border-color: #b02a37;
+    color: #b02a37;
+}
+
+/* Icon buttons styling */
+.icon-button.sm {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.icon-button.sm.add-button {
+    border: 2px dashed #007acc;
+    background: #f0f8ff;
+    color: #007acc;
+    width: 35px;
+    height: 35px;
+}
+
+.icon-button.sm.add-button:hover {
+    background: #e6f3ff;
+    border-color: #005a9e;
+    color: #005a9e;
+}
+
+.icon-button.sm.delete-button {
+    border: 1px solid #dc3545;
+    background: #fff5f5;
+    color: #dc3545;
+}
+
+.icon-button.sm.delete-button:hover {
+    background: #ffe6e6;
+    border-color: #b02a37;
+    color: #b02a37;
+}

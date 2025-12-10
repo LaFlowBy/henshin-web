@@ -1,0 +1,30 @@
+# Terraform configuration for Henshin Web Minikube deployment
+# Copy this file to terraform.tfvars and customize the values
+
+# Required: Email address for cert-manager (used for self-signed certificates in Minikube)
+cert_manager_issuer_email = "your-email@example.com"
+
+# Required: Keycloak admin password
+keycloak_admin_password = "your-secure-admin-password"
+
+# Optional: PostgreSQL passwords (defaults provided)
+postgres_postgres_password = "secure-postgres-admin-password"
+postgres_password = "secure-postgres-user-password"
+
+# Optional: Application configuration
+app_name = "Henshin Web"
+app_id = "henshin-web-2"
+
+# Optional: Docker images (defaults provided)
+# theia_docker_image = "gcr.io/henshin-web-2/henshin-web-model-transformation:latest"
+# landing_page_image = "theiacloud/theia-cloud-landing-page:1.1.0-next"
+
+# Optional: Minikube cluster configuration
+cluster_name = "henshin-web-cluster"
+cpus = 4
+memory = "8192mb"
+disk_size = "51200mb"
+driver = "docker"  # Options: docker, virtualbox, hyperv, etc.
+
+# Optional: Kubernetes version
+kubernetes_version = "v1.26.3"

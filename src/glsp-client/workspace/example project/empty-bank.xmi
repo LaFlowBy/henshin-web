@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bank:Bank xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bank="http://www.bank.com" xsi:schemaLocation="http://www.bank.com bank.ecore">
+  <managers name="Sophia" clients="//@clients.0"/>
+  <clients name="Flo" manager="//@managers.0"/>
+</bank:Bank>

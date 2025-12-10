@@ -1,0 +1,39 @@
+.xmi-node {
+    fill: var(--xmi-color-primary);
+
+    path {
+        stroke-width: 1px !important;
+        stroke: var(--xmi-highlight-color) !important;
+    }
+}
+
+.xmi-label {
+    font-weight: bold !important;
+}
+
+.xmi-attribute-label {
+    border: #bbb !important;
+}
+
+.xmi-edge-label {
+    fill: var(--theia-editor-foreground) !important;
+}
+
+.xmi-edge {
+    stroke: var(--basic-stroke) !important;
+}
+
+.xmi-edge > .diamond {
+    fill: var(--basic-stroke) !important;
+    stroke: var(--basic-stroke) !important;
+}
+
+.xmi-composition {
+    font-size: 10px !important;
+    margin-left: 3px !important;
+    border-top: 2px solid grey !important;
+}
+
+.xmi-low-opacity {
+    opacity: 0.2 !important;
+}

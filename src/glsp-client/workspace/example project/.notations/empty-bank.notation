@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="ASCII"?>
+<notation:Diagram xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:notation="http://www.eclipse.org/glsp/notation">
+  <semanticElement/>
+  <elements xsi:type="notation:Shape">
+    <semanticElement elementId="Bank:DynamicEObjectImpl-name:EString="/>
+    <position y="400.0"/>
+    <size width="60.0" height="25.0"/>
+  </elements>
+  <elements xsi:type="notation:Shape">
+    <semanticElement elementId="Manager:DynamicEObjectImpl-name:EString=Sophia"/>
+    <position x="300.0" y="400.0"/>
+    <size width="60.0" height="25.0"/>
+  </elements>
+  <elements xsi:type="notation:Shape">
+    <semanticElement elementId="Client:DynamicEObjectImpl-name:EString=Flo"/>
+    <position x="600.0" y="400.0"/>
+    <size width="60.0" height="25.0"/>
+  </elements>
+</notation:Diagram>

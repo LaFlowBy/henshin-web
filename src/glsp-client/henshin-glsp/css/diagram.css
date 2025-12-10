@@ -1,0 +1,278 @@
+@import url('./direct-editing.css');
+@import url('./xmi-graph.css');
+@import url('./rule-graph.css');
+@import url('./ecore-graph.css');
+@import url('./ecore-attribute-editor.css');
+@import url('./ecore-enum-editor.css');
+@import url('./ecore-datatype-editor.css');
+@import url('./rule-name.css');
+:root {
+    /* Light mode colors */
+    --xmi-color-primary: #d3e5fc;
+    --xmi-highlight-color: #98b8e0;
+    --rule-color-primary: #fbfbfb;
+    --rule-create: #b5e8b5;
+    --rule-create-dark: color-mix(in srgb, var(--rule-create) 70%, black);
+    --rule-delete: #f08080;
+    --rule-delete-dark: color-mix(in srgb, var(--rule-delete) 70%, black);
+    --rule-preserve: #d3d3d3;
+    --rule-preserve-dark: color-mix(in srgb, var(--rule-preserve) 70%, black);
+    --rule-forbid: #b0bae6;
+    --rule-forbid-dark: color-mix(in srgb, var(--rule-forbid) 70%, black);
+    --rule-require: #7c7c7c;
+    --rule-require-dark: color-mix(in srgb, var(--rule-require) 70%, black);
+    --basic-stroke: #adadad;
+    --default-box-shadow: 0px 1px 6px var(--theia-widget-shadow);
+    --ecore-primary: #fffcdf;
+    --ecore-primary-dark: color-mix(in srgb, var(--ecore-primary) 70%, black);
+    --ecore-abstract: #ededed;
+    --ecore-edge: #3d3d3d;
+    --ecore-abstract-dark: color-mix(in srgb, var(--ecore-abstract) 70%, black);
+
+    /* Additional UI colors */
+    --border-color: #bbb;
+    --selected-stroke: #000000;
+    --button-hover-bg: #0060c0;
+    --button-hover-border: #0060c0;
+    --icon-button-color: black;
+    --icon-button-hover-bg: rgba(0, 0, 0, 0.1);
+    --save-button-bg: #007bff;
+    --save-button-hover-bg: #0056b3;
+    --save-button-color: white;
+    --input-border: #ccc;
+    --base-window-bg: #ededee;
+    --base-window-border: #bbb;
+}
+
+/* Dark mode colors */
+.theia-dark :root,
+body.theia-dark :root {
+    --xmi-color-primary: #2c3e50;
+    --xmi-highlight-color: #34495e;
+    --rule-color-primary: #2c2c2c;
+    --rule-create: #27ae60;
+    --rule-create-dark: color-mix(in srgb, var(--rule-create) 30%, white);
+    --rule-delete: #e74c3c;
+    --rule-delete-dark: color-mix(in srgb, var(--rule-delete) 30%, white);
+    --rule-preserve: #95a5a6;
+    --rule-preserve-dark: color-mix(in srgb, var(--rule-preserve) 30%, white);
+    --rule-forbid: #3498db;
+    --rule-forbid-dark: color-mix(in srgb, var(--rule-forbid) 30%, white);
+    --rule-require: #7f8c8d;
+    --rule-require-dark: color-mix(in srgb, var(--rule-require) 30%, white);
+    --basic-stroke: #555555;
+    --ecore-primary: #3e3e2f;
+    --ecore-primary-dark: color-mix(in srgb, var(--ecore-primary) 30%, white);
+    --ecore-abstract: #444444;
+    --ecore-edge: #cccccc;
+    --ecore-abstract-dark: color-mix(in srgb, var(--ecore-abstract) 30%, white);
+
+    /* Dark mode UI colors */
+    --border-color: #555;
+    --selected-stroke: #ffffff;
+    --button-hover-bg: #4a90e2;
+    --button-hover-border: #4a90e2;
+    --icon-button-color: white;
+    --icon-button-hover-bg: rgba(255, 255, 255, 0.1);
+    --save-button-bg: #4a90e2;
+    --save-button-hover-bg: #357abd;
+    --save-button-color: white;
+    --input-border: #555;
+    --base-window-bg: #3c3c3c;
+    --base-window-border: #555;
+}
+svg {
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--border-color);
+}
+
+.sprotty-node {
+    fill: inherit;
+}
+
+.sprotty-node.selected {
+    stroke-width: 1px !important;
+    stroke: var(--selected-stroke) !important;
+}
+.sprotty-node.mouseover:not(.selected),
+.sprotty-edge.mouseover:not(.selected) {
+    filter: brightness(1.2);
+    opacity: 1;
+}
+
+/* .sprotty-node.mouseover:not(.selected) {
+    stroke-width: 1px !important;
+    stroke: #777777;
+} */
+
+button {
+    display: inline-block;
+    background: var(--basic-stroke);
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.2rem;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+button:hover {
+    background-color: var(--button-hover-bg);
+    border-color: var(--button-hover-border);
+}
+
+.icon-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--icon-button-color);
+    padding: 0;
+    margin: 0.2rem;
+}
+
+.icon-button.sm {
+    font-size: 16px;
+}
+
+.icon-button.lg {
+    font-size: 20px;
+}
+
+.icon-button:hover {
+    background: var(--icon-button-hover-bg);
+}
+
+.icon-button:focus {
+    outline: none;
+}
+
+.cancel-button {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.submit-button {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+}
+
+.save-button {
+    background: var(--save-button-bg);
+    color: var(--save-button-color);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.save-button:hover {
+    background: var(--save-button-hover-bg);
+}
+select,
+input {
+    padding: 0.4rem;
+    font-size: 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    outline: none;
+}
+select:focus + .form-label,
+select:not(:placeholder-shown) + .form-label,
+input:focus + .form-label,
+input:not(:placeholder-shown) + .form-label {
+    top: -0.4rem;
+    left: 0.5rem;
+    font-size: 10px;
+}
+
+.checkbox {
+    border-radius: 6px;
+}
+.checkbox:focus {
+    outline: none !important;
+}
+
+.base-window {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    z-index: 1000;
+    background-color: var(--base-window-bg);
+    box-shadow: var(--default-box-shadow);
+    min-width: 20px;
+    min-height: 20px;
+    opacity: 90%;
+    border-style: solid;
+    border-width: 0px;
+    border-color: var(--base-window-border);
+    border-radius: 5px;
+    user-select: none;
+    padding: 0.25rem;
+}
+
+.base-window.draggable {
+    cursor: grab;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+.window-title {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+}
+
+.icon {
+    margin: 0.2rem;
+}
+
+.xmi-show-root-checkbox {
+    position: absolute;
+    bottom: 1px;
+    right: 50px;
+    width: 8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Comment node styles */
+.sprotty-graph .rule-comment rect.sprotty-node {
+    fill: #ffffcc !important;
+    stroke: #cccc99;
+    stroke-width: 1.5;
+}
+
+.sprotty-graph .rule-comment.selected rect.sprotty-node {
+    stroke: var(--selected-stroke);
+    stroke-width: 2;
+}
+
+.rule-comment text {
+    fill: #333;
+    font-family: monospace;
+    font-size: 11px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.theia-dark .rule-comment rect.sprotty-node,
+body.theia-dark .rule-comment rect.sprotty-node {
+    fill: #4a4a3a !important;
+    stroke: #6a6a5a;
+}
+
+.theia-dark .rule-comment text,
+body.theia-dark .rule-comment text {
+    fill: #e0e0d0;
+}

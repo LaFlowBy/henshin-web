@@ -1,0 +1,21 @@
+{
+  "extends": "@eclipse-glsp/ts-config",
+  "include": [],
+  "compilerOptions": {
+    "composite": true
+  },
+  "references": [
+    {
+      "path": "./henshin-glsp"
+    },
+    {
+      "path": "./xmi-theia"
+    },
+    {
+      "path": "./rules-theia"
+    },
+    {
+      "path": "./ecore-theia"
+    }
+  ]
+}
